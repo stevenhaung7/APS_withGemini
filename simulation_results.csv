@@ -1,0 +1,2 @@
+﻿batch_id,start_time,end_time,total_time,quantity,output_quantity,steps_count,steps_detail
+WO-20251102-003,0,8055,8055,3000,3000,4,手工插件 (Hand Insertion) -> 波峰焊 (Wave Soldering) -> 爐後冷卻 (Cooling) -> 分板 (Depanel)

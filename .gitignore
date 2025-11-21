@@ -1,0 +1,42 @@
+# .gitignore for APS Project
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+output.log
+test_output.log
+
+# Temporary files
+temp_*.json
+temp_*.csv
+
+# Results (optional - uncomment if you don't want to track results)
+# optimization_results.csv
+# simulation_results.csv
+# result_chart.png
+
+# Test data (optional - keep generated test data locally)
+# test_files/test_data_*.json

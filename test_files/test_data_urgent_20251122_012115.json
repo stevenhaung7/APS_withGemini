@@ -1,0 +1,202 @@
+{
+  "scenario_info": {
+    "name": "Test_urgent",
+    "description": "緊急交期壓力測試 - 共 15 筆工單",
+    "simulation_days": 30
+  },
+  "global_config": {
+    "working_hours_per_day": 24,
+    "currency": "NTD"
+  },
+  "cost_parameters": {
+    "setup_cost_s": 15000,
+    "holding_cost_h_per_unit_year": 50,
+    "annual_demand_forecast": 300000,
+    "max_production_rate_annual": 600000
+  },
+  "optimization_experiments": {
+    "carrier_counts": [
+      10,
+      15,
+      20,
+      25
+    ],
+    "jig_counts": [
+      10,
+      15,
+      20
+    ],
+    "forced_batch_sizes": [
+      1000,
+      2500,
+      5000,
+      7500,
+      10000,
+      15000,
+      20000
+    ]
+  },
+  "resources": [
+    {
+      "id": "RES_FURNACE_01",
+      "name": "波峰焊錫爐",
+      "type": "MACHINE",
+      "capacity": 1
+    },
+    {
+      "id": "RES_PRESS_01",
+      "name": "散熱片壓合機",
+      "type": "MACHINE",
+      "capacity": 1
+    },
+    {
+      "id": "RES_CARRIER_POOL",
+      "name": "過爐通用載具",
+      "type": "AUXILIARY",
+      "capacity": 20,
+      "description": "此數值將在模擬時被 optimization_experiments 覆蓋"
+    },
+    {
+      "id": "RES_JIG_POOL_A",
+      "name": "壓合專用治具",
+      "type": "AUXILIARY",
+      "capacity": 15,
+      "description": "此數值將在模擬時被 optimization_experiments 覆蓋"
+    }
+  ],
+  "products": [
+    {
+      "id": "PROD_SB_MODEL_X",
+      "name": "伺服器電源模組小板",
+      "type": "FG",
+      "batch_conversion_ratio": 1
+    },
+    {
+      "id": "PROD_LARGE_BOARD_X",
+      "name": "SMD 完成大板",
+      "type": "WIP",
+      "batch_conversion_ratio": 15
+    }
+  ],
+  "routes": [
+    {
+      "product_id": "PROD_LARGE_BOARD_X",
+      "steps": [
+        {
+          "step_seq": 20,
+          "step_name": "波峰焊",
+          "resource_id": "RES_FURNACE_01",
+          "setup_time_min": 45,
+          "process_time_per_unit_min": 8,
+          "cycle_time_per_unit_min": 1.5,
+          "required_auxiliary": "RES_CARRIER_POOL",
+          "process_type": "FLOW",
+          "description": "連續流水線：總時間 = setup + 第一片時間 + (數量-1) × 節拍時間"
+        },
+        {
+          "step_seq": 30,
+          "step_name": "爐後冷卻",
+          "resource_id": "COOLING_AREA",
+          "setup_time_min": 0,
+          "process_time_per_unit_min": 25,
+          "cycle_time_per_unit_min": 2.0,
+          "required_auxiliary": "RES_CARRIER_POOL",
+          "process_type": "FLOW",
+          "description": "連續冷卻：總時間 = setup + 第一片時間 + (數量-1) × 節拍時間"
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "WO-001",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 23004,
+      "due_date_day": 2
+    },
+    {
+      "order_id": "WO-002",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 23693,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-003",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 27206,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-004",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 24230,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-005",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 28214,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-006",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 27953,
+      "due_date_day": 2
+    },
+    {
+      "order_id": "WO-007",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 13556,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-008",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 28138,
+      "due_date_day": 3
+    },
+    {
+      "order_id": "WO-009",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 27720,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-010",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 19498,
+      "due_date_day": 2
+    },
+    {
+      "order_id": "WO-011",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 16235,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-012",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 26031,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-013",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 12988,
+      "due_date_day": 1
+    },
+    {
+      "order_id": "WO-014",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 21085,
+      "due_date_day": 3
+    },
+    {
+      "order_id": "WO-015",
+      "product_id": "PROD_SB_MODEL_X",
+      "quantity": 15147,
+      "due_date_day": 1
+    }
+  ]
+}
